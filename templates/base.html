@@ -30,6 +30,12 @@
 
     </aside>
 
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a class="nav-item {% if request.path == '/' %}active{% endif %}" href="/">🏠 Dashboard</a>
+      <a class="nav-item {% if '/history' in request.path %}active{% endif %}" href="/history">📊 History</a>
+      <a class="nav-item {% if '/about' in request.path %}active{% endif %}" href="/about">ℹ️ About</a>
+    </nav>
+
     <main class="main">
       <header class="main-header">
         <div class="main-header-left">
@@ -37,9 +43,7 @@
           <div class="page-subtitle small muted">{% block page_subtitle %}{% endblock %}</div>
         </div>
         <div class="header-actions">
-          <a href="/" class="badge">🏠 Home</a>
-          <a href="/history" class="badge">📊 History</a>
-          <a href="/about" class="badge badge-info">ℹ️ About</a>
+          <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">☰ Menu</button>
           <label class="theme-selector">
             <select id="themeSelect" aria-label="Theme selector">
               <option value="light">☀️ Light</option>
@@ -74,6 +78,15 @@
       if (sel) {
         sel.value = saved;
         sel.addEventListener('change', function(e){ setTheme(e.target.value); });
+      }
+
+      const toggle = document.getElementById('navToggle');
+      const mobileNav = document.getElementById('mobileNav');
+      if (toggle && mobileNav) {
+        toggle.addEventListener('click', function(){
+          const open = mobileNav.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
       }
     })();
   </script>

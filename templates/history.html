@@ -14,14 +14,14 @@
     {% if db_error %}
       <div class="alert alert-error" role="alert">
         <strong>Database Error</strong>
-        <div class="small" style="margin-top:8px">{{ db_error }}</div>
-        <div style="margin-top:12px">The database may not be initialized. Try running a benchmark first, or check server logs.</div>
+        <div class="small mt-2">{{ db_error }}</div>
+        <div class="mt-3">The database may not be initialized. Try running a benchmark first, or check server logs.</div>
       </div>
     {% elif runs|length == 0 %}
       <div class="alert alert-info" role="status">
         <strong>No runs stored yet.</strong>
-        <div class="small" style="margin-top:8px">Run a benchmark from the home page to save results here.</div>
-        <div style="margin-top:12px"><a href="/" class="badge">🏠 Run a benchmark</a></div>
+        <div class="small mt-2">Run a benchmark from the home page to save results here.</div>
+        <div class="mt-3"><a href="/" class="badge">🏠 Run a benchmark</a></div>
       </div>
     {% else %}
       <div class="table-responsive">
@@ -36,7 +36,6 @@
               <td>
                 <a href="/view/{{ r.id }}" class="badge badge-info" title="View in dashboard with charts">📊 View in Dashboard</a>
                 <a href="/download/{{ r.id }}" class="badge" title="Download raw JSON data">⬇️ Download JSON</a>
-                <a href="/export/{{ r.id }}" class="badge" title="Download results as CSV">📄 Export CSV</a>
                 <a href="/export/{{ r.id }}" class="badge" title="Download results as CSV">📄 Export CSV</a>
               </td>
             </tr>
